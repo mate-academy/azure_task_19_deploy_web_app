@@ -54,3 +54,11 @@ Set-AzWebApp `
         "DOCKER_REGISTRY_SERVER_USERNAME" = $acrCredentials.Username
         "DOCKER_REGISTRY_SERVER_PASSWORD" = $acrCredentials.Password
     }
+
+# Wait for the application to start
+Start-Sleep -Seconds 120
+
+# Check application availability
+$response = Invoke-WebRequest -Uri "https://$webAppName.azurewebsites.net"
+
+Write-Host "HTTP Status: $($response.StatusCode)"
